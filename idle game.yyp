@@ -1,0 +1,52 @@
+{
+  "$GMProject":"v1",
+  "%Name":"idle game",
+  "AudioGroups":[
+    {"$GMAudioGroup":"v1","%Name":"audiogroup_default","exportDir":"","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
+  ],
+  "configs":{
+    "children":[],
+    "name":"Default",
+  },
+  "defaultScriptType":1,
+  "Folders":[
+    {"$GMFolder":"","%Name":"Objects","folderPath":"folders/Objects.yy","name":"Objects","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Sprits","folderPath":"folders/Sprits.yy","name":"Sprits","resourceType":"GMFolder","resourceVersion":"2.0",},
+  ],
+  "ForcedPrefabProjectReferences":[],
+  "IncludedFiles":[],
+  "isEcma":false,
+  "LibraryEmitters":[],
+  "MetaData":{
+    "IDEVersion":"2026.0.0.16",
+  },
+  "name":"idle game",
+  "resources":[
+    {"id":{"name":"obj_arma_scar","path":"objects/obj_arma_scar/obj_arma_scar.yy",},},
+    {"id":{"name":"obj_arma1","path":"objects/obj_arma1/obj_arma1.yy",},},
+    {"id":{"name":"obj_botao_dano","path":"objects/obj_botao_dano/obj_botao_dano.yy",},},
+    {"id":{"name":"obj_botao_equipamento","path":"objects/obj_botao_equipamento/obj_botao_equipamento.yy",},},
+    {"id":{"name":"obj_botao_melhorar","path":"objects/obj_botao_melhorar/obj_botao_melhorar.yy",},},
+    {"id":{"name":"obj_botao_scar","path":"objects/obj_botao_scar/obj_botao_scar.yy",},},
+    {"id":{"name":"obj_draw","path":"objects/obj_draw/obj_draw.yy",},},
+    {"id":{"name":"obj_menu_equipamento","path":"objects/obj_menu_equipamento/obj_menu_equipamento.yy",},},
+    {"id":{"name":"obj_monstro1","path":"objects/obj_monstro1/obj_monstro1.yy",},},
+    {"id":{"name":"obj_player","path":"objects/obj_player/obj_player.yy",},},
+    {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
+    {"id":{"name":"spr_arma","path":"sprites/spr_arma/spr_arma.yy",},},
+    {"id":{"name":"spr_background","path":"sprites/spr_background/spr_background.yy",},},
+    {"id":{"name":"spr_botao_dano","path":"sprites/spr_botao_dano/spr_botao_dano.yy",},},
+    {"id":{"name":"spr_botao_melhorar","path":"sprites/spr_botao_melhorar/spr_botao_melhorar.yy",},},
+    {"id":{"name":"spr_monstro","path":"sprites/spr_monstro/spr_monstro.yy",},},
+    {"id":{"name":"spr_player","path":"sprites/spr_player/spr_player.yy",},},
+  ],
+  "resourceType":"GMProject",
+  "resourceVersion":"2.0",
+  "RoomOrderNodes":[
+    {"roomId":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
+  ],
+  "templateType":"game",
+  "TextureGroups":[
+    {"$GMTextureGroup":"","%Name":"Default","autocrop":true,"border":2,"compressFormat":"bz2","customOptions":"","directory":"","groupParent":null,"isScaled":true,"loadType":"default","mipsToGenerate":0,"name":"Default","resourceType":"GMTextureGroup","resourceVersion":"2.0","targets":-1,},
+  ],
+}
