@@ -13,4 +13,5 @@ essencia_drop = 3;
 // guarda quem atacou o monstro
 ultimo_atacante = noone;
 
-
+//quantidade de xp que o monstro dá ao morrer
+xp_drop = 5;

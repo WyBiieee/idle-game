@@ -7,8 +7,11 @@ if (hp <= 0)
         //da o ouro para quem matou
         ultimo_atacante.ouro += ouro_drop;
 		
-		 // dá essência para quem matou
+		// dá essência para quem matou
         ultimo_atacante.essencia += essencia_drop;
+		
+		//dá xp para quem matou
+		ultimo_atacante.xp += xp_drop;
     }
 		// cria outro monstro na posição original
 		instance_create_layer(x, y, "Instances", obj_monstro1);

@@ -67,3 +67,12 @@ function melhorar_arma(_arma)
         _arma.nivel++;
     }
 }
+
+//experiência (xp) que o jogador possui
+xp = 0;
+
+//nível do jogador
+nivel = 1;
+
+//quanto de xp precisa para subir de nível
+xp_proximo_nivel = 100;
