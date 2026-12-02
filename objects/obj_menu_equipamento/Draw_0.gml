@@ -1,10 +1,25 @@
-// verifica se o menu está aberto
+//botão que abre e fecha o menu (fica sempre visível)
+if (botao(1000, 400, 1150, 450, "EQUIPAMENTO"))
+{
+    //inverte entre aberto e fechado
+    aberto = !aberto;
+}
+
+//só desenha o resto se o menu estiver aberto
 if (aberto)
 {
+    //guarda o jogador e a arma equipada em variáveis curtas
+    var _p = obj_player;
+    var _a = _p.arma_equipada;
+
+    //calcula qual é a próxima arma da lista (a que o botão vai equipar)
+    var _prox = (_p.indice_arma + 1) mod array_length(_p.armas);
+    var _arma_prox = _p.armas[_prox];
+
     //muda a cor para um cinza escuro
     draw_set_color(make_color_rgb(30, 30, 35));
 
-    //desenha o painel
+    //desenha o painel do menu
     draw_rectangle(400, 100, 900, 550, false);
 
     //volta a cor para branco
@@ -12,36 +27,34 @@ if (aberto)
 
     //título do menu
     draw_text(430, 130, "EQUIPAMENTO");
-	
-	//mostra o nome da arma equipada
-	draw_text(430, 180, obj_player.arma_equipada.nome);
 
-	//mostra o dano da arma equipada
-	draw_text(430, 210, "Dano: " + string(obj_player.arma_equipada.dano));
-	
-	//mostra o custo da próxima melhoria
-	draw_text(430, 260, "Próxima melhoria: " + string(obj_player.custo_arma) + " Ouro");
+    //mostra o nome e o nível da arma equipada
+    draw_text(430, 180, _a.nome + "  (Nível " + string(_a.nivel) + ")");
 
-	//quantidade de essência
-	draw_text(430, 240, "Essência: " + string(obj_player.essencia));
-	
-	//muda a cor do botão
-	draw_set_color(c_green);
+    //mostra o dano atual da arma
+    draw_text(430, 205, "Dano: " + string(_p.dano_arma(_a)));
 
-	//desenha o botão de melhoria
-	draw_rectangle(430, 280, 650, 330, true);
+    //mostra a quantidade de essência
+    draw_text(430, 230, "Essência: " + string(_p.essencia));
 
-	//volta a cor para branca
-	draw_set_color(c_white);
+    //mostra o custo da próxima melhoria
+    draw_text(430, 255, "Próxima melhoria: " + string(_p.custo_melhoria(_a)) + " Ouro");
 
-	//escreve o texto do botão
-	draw_text(450, 295, "MELHORAR ESPADA");
-	
-	//mostra a opção de equipar a SCAR
-	draw_text(430, 370, "SCAR - Dano: 15");
+    //botão de melhorar a arma equipada
+    if (botao(430, 290, 650, 340, "MELHORAR " + string_upper(_a.nome)))
+    {
+        //tenta melhorar (a função confere se tem ouro)
+        _p.melhorar_arma(_a);
+    }
 
-	//instrução para equipar a SCAR
-	draw_text(430, 400, "Clique para equipar");
+    //mostra qual é a próxima arma e o dano dela
+    draw_text(430, 390, "Próxima arma: " + _arma_prox.nome);
+    draw_text(430, 415, "Dano: " + string(_p.dano_arma(_arma_prox)));
 
+    //botão de trocar para a próxima arma
+    if (botao(430, 450, 650, 500, "TROCAR PARA " + string_upper(_arma_prox.nome)))
+    {
+        //equipa a próxima arma da lista
+        _p.proxima_arma();
+    }
 }
-

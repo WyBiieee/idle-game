@@ -1,6 +1,6 @@
-// Verifica se o menu está aberto
+//só funciona se o menu estiver aberto
 if (obj_menu_equipamento.aberto)
 {
-    // Equipa a SCAR
-    obj_player.arma_equipada = obj_player.arma_scar;
+    //equipa a SCAR (posição 1 da lista de armas)
+    obj_player.arma_equipada = obj_player.armas[1];
 }

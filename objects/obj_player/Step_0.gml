@@ -1,22 +1,26 @@
-
 //contador de ataque diminui
 contador_ataque--;
 
 //se o contador de ataque for menor ou igual a 0
 if (contador_ataque <= 0)
 {
-	//e a instacia existe
+    //calcula o dano da arma equipada (uma vez só, antes de bater)
+    var _dano = dano_arma(arma_equipada);
+
+    //se existe algum monstro
     if (instance_exists(obj_monstro1))
     {
+        //executa o código dentro de cada monstro
         with (obj_monstro1)
         {
-			//aplica o dano da arma equipada
-			hp -= other.arma_equipada.dano;
-			
-			//guarda quem causou o dano
-			ultimo_atacante = other;
+            //tira vida do monstro
+            hp -= _dano;
+
+            //guarda quem causou o dano (o jogador)
+            ultimo_atacante = other;
         }
     }
-	//e o ocntador de ataque fica igual o tempo de ataque
+
+    //o contador volta para o tempo de ataque
     contador_ataque = tempo_ataque;
 }
