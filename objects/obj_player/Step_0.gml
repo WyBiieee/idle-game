@@ -11,7 +11,7 @@ if (contador_ataque <= 0)
         with (obj_monstro1)
         {
 			//aplica o dano da arma equipada
-			hp -= other.arma_dano;
+			hp -= other.arma_equipada.dano;
 			
 			//guarda quem causou o dano
 			ultimo_atacante = other;

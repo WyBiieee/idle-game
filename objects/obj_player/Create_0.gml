@@ -1,4 +1,4 @@
-
+//testando a sprite ruiva
 
 //setando o dano
 dano = 10;
@@ -31,4 +31,21 @@ custo_arma = 50;
 
 
 //arma que o jogador está usando
+
+//Dados da espada
+arma_espada = {
+    nome: "Espada",
+    dano: 10,
+    custo: 50
+};
+
+// Dados da SCAR
+arma_scar = {
+    nome: "SCAR",
+    dano: 10,
+    custo: 75
+};
+
+// Começa com a espada equipada
+arma_equipada = arma_espada;
 

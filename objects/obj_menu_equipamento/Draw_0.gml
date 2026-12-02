@@ -14,10 +14,10 @@ if (aberto)
     draw_text(430, 130, "EQUIPAMENTO");
 	
 	//mostra o nome da arma equipada
-	draw_text(430, 180, obj_player.arma_nome);
+	draw_text(430, 180, obj_player.arma_equipada.nome);
 
-	//mostra o dano atual da arma
-	draw_text(430, 210, "Dano: " + string(obj_player.arma_dano));
+	//mostra o dano da arma equipada
+	draw_text(430, 210, "Dano: " + string(obj_player.arma_equipada.dano));
 	
 	//mostra o custo da próxima melhoria
 	draw_text(430, 260, "Próxima melhoria: " + string(obj_player.custo_arma) + " Ouro");
@@ -38,7 +38,7 @@ if (aberto)
 	draw_text(450, 295, "MELHORAR ESPADA");
 	
 	//mostra a opção de equipar a SCAR
-	draw_text(430, 370, "SCAR - Dano: 35");
+	draw_text(430, 370, "SCAR - Dano: 15");
 
 	//instrução para equipar a SCAR
 	draw_text(430, 400, "Clique para equipar");

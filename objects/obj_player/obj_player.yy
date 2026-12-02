@@ -31,8 +31,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_player",
-    "path":"sprites/spr_player/spr_player.yy",
+    "name":"spr_ruiva_idle",
+    "path":"sprites/spr_ruiva_idle/spr_ruiva_idle.yy",
   },
   "spriteMaskId":null,
   "visible":true,
