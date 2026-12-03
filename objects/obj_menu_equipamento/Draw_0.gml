@@ -1,3 +1,6 @@
+//define a fonte com acentos antes de desenhar qualquer texto
+draw_set_font(fnt_principal);
+
 //botão que abre e fecha o menu (fica sempre visível)
 if (botao(1000, 400, 1150, 450, "EQUIPAMENTO"))
 {

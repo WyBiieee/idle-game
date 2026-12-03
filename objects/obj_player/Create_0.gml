@@ -4,6 +4,16 @@ ouro = 0;
 //quantidade de essência que o jogador possui
 essencia = 0;
 
+//experiência (xp) que o jogador possui
+xp = 0;
+
+//nível do jogador
+nivel = 1;
+
+//quanto de xp precisa para subir de nível
+//(para testar mais rápido, troque 100 por 20 e depois volte)
+xp_proximo_nivel = 100;
+
 //tempo entre cada ataque (60 = 1 segundo)
 tempo_ataque = 60;
 
@@ -11,16 +21,16 @@ tempo_ataque = 60;
 contador_ataque = 0;
 
 //lista com todas as armas do jogo
-//para criar uma arma nova, é só adicionar mais uma linha aqui
+//mult_base: multiplicador da arma no nível 1
+//mult_melhoria: quanto cada melhoria soma ao multiplicador
 armas = [
     //posição 0 da lista: a espada
-    { nome: "Espada", dano_base: 10, nivel: 1, custo_base: 50 },
+    { nome: "Espada", mult_base: 2, mult_melhoria: 0.5, nivel: 1, custo_base: 50 },
 
     //posição 1 da lista: a SCAR
-    { nome: "SCAR", dano_base: 35, nivel: 1, custo_base: 75 }
+    { nome: "SCAR", mult_base: 7, mult_melhoria: 1, nivel: 1, custo_base: 75 }
 ];
 
-//começa com a espada equipada (posição 0 da lista)
 //posição da arma equipada na lista (0 = Espada, 1 = SCAR...)
 indice_arma = 0;
 
@@ -37,11 +47,24 @@ function proxima_arma()
     arma_equipada = armas[indice_arma];
 }
 
-//função que calcula o dano de uma arma
+//dano base do jogador (vem do nível; depois vai incluir os atributos, como força)
+function dano_jogador()
+{
+    //começa em 5 e ganha 2 de dano base por nível acima do 1
+    return 5 + (nivel - 1) * 2;
+}
+
+//multiplicador de uma arma (valor inicial da arma + o que as melhorias somaram)
+function mult_arma(_arma)
+{
+    return _arma.mult_base + (_arma.nivel - 1) * _arma.mult_melhoria;
+}
+
+//dano final de um ataque com uma arma
 function dano_arma(_arma)
 {
-    //dano base + 5 de dano para cada nível acima do 1
-    return _arma.dano_base + (_arma.nivel - 1) * 5;
+    //dano base do jogador vezes o multiplicador da arma, arredondado
+    return round(dano_jogador() * mult_arma(_arma));
 }
 
 //função que calcula o custo da próxima melhoria de uma arma
@@ -67,12 +90,3 @@ function melhorar_arma(_arma)
         _arma.nivel++;
     }
 }
-
-//experiência (xp) que o jogador possui
-xp = 0;
-
-//nível do jogador
-nivel = 1;
-
-//quanto de xp precisa para subir de nível
-xp_proximo_nivel = 100;
