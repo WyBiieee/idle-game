@@ -1,8 +1,4 @@
-// Atualiza animações e recargas.
-anim_bob += 0.12;
-anim_ataque = max(0, anim_ataque - 1);
-anim_fogo = max(0, anim_fogo - 1);
-anim_gelo = max(0, anim_gelo - 1);
+// Atualiza recargas de combate.
 contador_ataque = max(0, contador_ataque - 1);
 cooldown_fogo = max(0, cooldown_fogo - 1);
 cooldown_gelo = max(0, cooldown_gelo - 1);
@@ -66,7 +62,7 @@ if (keyboard_check_pressed(ord("S")))
 // Recuperação simples para evitar bloqueio permanente após perder toda a vida.
 if (hp <= 0)
 {
-    anim_estado="hurt"; anim_hurt=18; hp=max_hp;
+    anim_estado="hurt"; anim_timer=18; anim_hurt=18; hp=max_hp;
     ouro = floor(ouro * 0.9);
     show_debug_message("Você foi derrotado. Perdeu 10% do ouro.");
 }
