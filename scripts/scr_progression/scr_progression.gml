@@ -55,3 +55,29 @@ function scr_player_spend_attribute(_player, _attribute)
     _player.pontos_atributo--;
     return true;
 }
+
+
+/// @function scr_player_migrate_weapon_stats(_player)
+/// Adiciona alcance, cadência e área a saves antigos sem apagar sua progressão.
+function scr_player_migrate_weapon_stats(_player)
+{
+    if (!instance_exists(_player)) return;
+
+    var _ranges = [145, 340, 112, 285];
+    var _intervals = [52, 40, 30, 88];
+    var _areas = [0, 0, 0, 105];
+
+    for (var i = 0; i < array_length(_player.armas); i++)
+    {
+        var _weapon = _player.armas[i];
+
+        if (!variable_struct_exists(_weapon, "alcance"))
+            _weapon.alcance = _ranges[i];
+
+        if (!variable_struct_exists(_weapon, "intervalo"))
+            _weapon.intervalo = _intervals[i];
+
+        if (!variable_struct_exists(_weapon, "area"))
+            _weapon.area = _areas[i];
+    }
+}

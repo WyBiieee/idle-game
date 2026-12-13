@@ -60,7 +60,20 @@ function scr_enemy_setup(_enemy)
         _enemy.resistencia_gelo = true;
     }
 
+    // As ondas aumentam a pressão gradualmente sem tornar os primeiros inimigos injustos.
+    var _wave = variable_global_exists("moon_wave") ? max(1, global.moon_wave) : 1;
+    var _wave_hp_scale = 1 + min(1.8, (_wave - 1) * 0.10);
+    var _wave_damage_scale = 1 + min(1.0, (_wave - 1) * 0.055);
+    _enemy.hp_max = ceil(_enemy.hp_max * _wave_hp_scale);
+    _enemy.attack_damage = ceil(_enemy.attack_damage * _wave_damage_scale);
+    _enemy.ouro_drop += floor((_wave - 1) * 1.5);
+    _enemy.xp_drop += floor((_wave - 1) * 0.8);
+
     _enemy.hp = _enemy.hp_max;
+    _enemy.burn_timer = 0;
+    _enemy.burn_tick = 0;
+    _enemy.burn_damage = 0;
+    _enemy.ice_timer = 0;
     _enemy.ultimo_atacante = noone;
     _enemy.ultimo_elemento = "nenhum";
     _enemy.flash_hit = 0;
@@ -142,6 +155,18 @@ function scr_apply_damage(_enemy, _attacker, _amount, _element)
     _enemy.flash_hit = 8;
     _enemy.anim_hit = 8;
     _enemy.anim_shake = 5;
+
+    // Fogo deixa queimadura; gelo aplica lentidão. Os efeitos não acumulam infinitamente.
+    if (_element == "fogo")
+    {
+        _enemy.burn_timer = 150;
+        _enemy.burn_tick = 0;
+        _enemy.burn_damage = max(1, floor(_final * 0.09));
+    }
+    else if (_element == "gelo")
+    {
+        _enemy.ice_timer = max(_enemy.ice_timer, 120);
+    }
 }
 
 /// @function scr_enemy_death(_enemy)
@@ -166,6 +191,39 @@ function scr_enemy_death(_enemy)
             _player.essencia += _enemy.essencia_drop;
             scr_player_gain_xp(_player, _enemy.xp_drop);
             _player.kills++;
+
+            // Progresso da onda.
+            global.moon_wave_kills++;
+            if (global.moon_wave_kills >= global.moon_wave_goal)
+            {
+                global.moon_wave++;
+                global.moon_wave_kills = 0;
+                global.moon_wave_goal += 2;
+
+                var _wave_gold = 30 * global.moon_wave;
+                var _wave_essence = 6 + 2 * global.moon_wave;
+                _player.ouro += _wave_gold;
+                _player.essencia += _wave_essence;
+                scr_player_gain_xp(_player, 18 * global.moon_wave);
+
+                global.moon_spawn_queue = min(global.moon_spawn_queue + 2, 10);
+                global.moon_wave_banner = 180;
+                global.moon_last_reward = "Onda concluída: +" + string(_wave_gold) + " ouro, +" + string(_wave_essence) + " essência";
+            }
+
+            // Contrato recorrente de extermínio: objetivo claro além de apenas matar.
+            global.moon_contract_kills++;
+            if (global.moon_contract_kills >= global.moon_contract_target)
+            {
+                global.moon_contract_kills = 0;
+                global.moon_contracts_completed++;
+                var _contract_gold = 100 + global.moon_contracts_completed * 20;
+                _player.ouro += _contract_gold;
+                _player.essencia += 18;
+                scr_player_gain_xp(_player, 35);
+                global.moon_wave_banner = 180;
+                global.moon_last_reward = "Contrato concluído: +" + string(_contract_gold) + " ouro, +18 essência";
+            }
         }
     }
 
@@ -195,9 +253,9 @@ function scr_enemy_death(_enemy)
             _spawn_y = clamp(_player_now.y, 100, room_height - 24);
         }
 
-        // Alterna as famílias para que não reapareça sempre o mesmo inimigo.
-        var _next_type = choose(obj_monstro1, obj_monstro1_2, obj_monstro1_3);
-        instance_create_layer(_spawn_x, _spawn_y, "Instances", _next_type);
+        // O diretor de ondas controla o ritmo e escolhe inimigos adequados à região.
+        global.moon_spawn_queue = min(global.moon_spawn_queue + 1, 10);
+        global.moon_spawn_timer = max(global.moon_spawn_timer, 65);
         instance_destroy(_enemy);
     }
 }
@@ -213,6 +271,21 @@ function scr_enemy_tick(_enemy)
     if (_enemy.anim_hit > 0) _enemy.anim_hit--;
     if (_enemy.anim_shake > 0) _enemy.anim_shake--;
     if (_enemy.spawn_timer > 0) _enemy.spawn_timer--;
+
+    // Queimadura causa dano periódico; a lentidão do gelo termina sozinha.
+    if (_enemy.burn_timer > 0)
+    {
+        _enemy.burn_timer--;
+        _enemy.burn_tick++;
+
+        if (_enemy.burn_tick >= 30)
+        {
+            _enemy.burn_tick = 0;
+            _enemy.hp = max(0, _enemy.hp - _enemy.burn_damage);
+            _enemy.flash_hit = 4;
+        }
+    }
+    if (_enemy.ice_timer > 0) _enemy.ice_timer--;
 
     if (_enemy.hp <= 0 || _enemy.morrendo)
     {
@@ -256,8 +329,9 @@ function scr_enemy_tick(_enemy)
         }
 
         var _direction = point_direction(_enemy.x, _enemy.y, _player.x, _player.y);
-        _enemy.x += lengthdir_x(_enemy.move_speed, _direction);
-        _enemy.y += lengthdir_y(_enemy.move_speed * 0.35, _direction);
+        var _slow_multiplier = (_enemy.ice_timer > 0) ? 0.48 : 1;
+        _enemy.x += lengthdir_x(_enemy.move_speed * _slow_multiplier, _direction);
+        _enemy.y += lengthdir_y(_enemy.move_speed * 0.35 * _slow_multiplier, _direction);
         _enemy.image_xscale = (_player.x > _enemy.x) ? 2 : -2;
     }
     else
@@ -273,7 +347,20 @@ function scr_enemy_tick(_enemy)
         _enemy.enemy_attack_cooldown--;
         if (_enemy.enemy_attack_cooldown <= 0)
         {
-            _player.hp = max(0, _player.hp - _enemy.attack_damage);
+            if (_player.invulnerable_timer <= 0)
+            {
+                _player.hp = max(0, _player.hp - _enemy.attack_damage);
+                _player.anim_hurt = 18;
+                _player.anim_estado = "hurt";
+                _player.anim_timer = 18;
+                _player.invulnerable_timer = 30;
+            }
+            else
+            {
+                // Impacto bloqueado durante a esquiva: pequeno feedback visual no inimigo.
+                _enemy.anim_shake = 4;
+            }
+
             _enemy.anim_state = "attack";
             _enemy.sprite_index = global.moon_enemy_spr_attack;
             _enemy.image_index = 0;
@@ -342,4 +429,30 @@ function scr_enemy_draw(_enemy)
 
     draw_set_color(c_white);
     draw_set_alpha(1);
+}
+
+
+/// @function scr_enemy_type_for_room()
+/// Mantém a composição dos inimigos coerente com a dificuldade de cada região.
+function scr_enemy_type_for_room()
+{
+    var _roll = irandom(99);
+
+    if (room == Room1)
+    {
+        if (_roll < 82) return obj_monstro1;
+        if (global.moon_wave >= 3) return obj_monstro1_2;
+        return obj_monstro1;
+    }
+
+    if (room == Room2)
+    {
+        if (_roll < 35) return obj_monstro1;
+        if (_roll < 82) return obj_monstro1_2;
+        return obj_monstro1_3;
+    }
+
+    // A base lunar é a região mais perigosa.
+    if (_roll < 28) return obj_monstro1_2;
+    return obj_monstro1_3;
 }

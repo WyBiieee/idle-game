@@ -5,7 +5,7 @@ function scr_save_game(_player)
     if (!instance_exists(_player)) return false;
 
     var _data = {
-        version: 1,
+        version: 2,
         ouro: _player.ouro,
         essencia: _player.essencia,
         xp: _player.xp,
@@ -19,7 +19,12 @@ function scr_save_game(_player)
         pontos_atributo: _player.pontos_atributo,
         kills: _player.kills,
         indice_arma: _player.indice_arma,
-        armas: _player.armas
+        armas: _player.armas,
+        onda: global.moon_wave,
+        abates_onda: global.moon_wave_kills,
+        objetivo_onda: global.moon_wave_goal,
+        abates_contrato: global.moon_contract_kills,
+        contratos_concluidos: global.moon_contracts_completed
     };
 
     var _file = file_text_open_write("moon_save.json");
@@ -43,7 +48,7 @@ function scr_load_game(_player)
     file_text_close(_file);
 
     var _data = json_parse(_json);
-    if (!is_struct(_data) || !variable_struct_exists(_data, "version") || _data.version != 1) return false;
+    if (!is_struct(_data) || !variable_struct_exists(_data, "version") || _data.version < 1 || _data.version > 2) return false;
 
     _player.ouro = _data.ouro;
     _player.essencia = _data.essencia;
@@ -60,6 +65,17 @@ function scr_load_game(_player)
     _player.armas = _data.armas;
     _player.indice_arma = clamp(_data.indice_arma, 0, array_length(_player.armas) - 1);
     _player.arma_equipada = _player.armas[_player.indice_arma];
+    scr_player_migrate_weapon_stats(_player);
+
+    // Saves antigos (v1) começam na primeira onda; os novos restauram o ciclo.
+    if (_data.version >= 2)
+    {
+        global.moon_wave = _data.onda;
+        global.moon_wave_kills = _data.abates_onda;
+        global.moon_wave_goal = _data.objetivo_onda;
+        global.moon_contract_kills = _data.abates_contrato;
+        global.moon_contracts_completed = _data.contratos_concluidos;
+    }
 
     return true;
 }
