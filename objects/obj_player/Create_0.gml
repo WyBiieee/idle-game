@@ -1,12 +1,5 @@
-// Animação idle do personagem e efeitos de combate.
-image_speed = 0.14;
-anim_ataque = 0;
-anim_fogo = 0;
-anim_gelo = 0;
-anim_bob = 0;
-anim_ataque = 0;
-anim_fogo = 0;
-anim_gelo = 0;
+// Máquina de estados de animação do personagem.
+image_speed=0.12; anim_estado="idle"; anim_timer=0; anim_bob=0; anim_walk_phase=0; anim_facing=1; anim_hurt=0; anim_attack=0; anim_fire=0; anim_ice=0;
 
 // Recursos e progressão do personagem.
 ouro = 0;
