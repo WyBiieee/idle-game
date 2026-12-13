@@ -1,16 +1,12 @@
-
-
-//hp do monstro
-
-hp = 50; 
-
-// ouro que o jogador recebe ao derrotar este monstro
-ouro_drop = 10;
-
-//quantidade de essência que o monstro deixa
-essencia_drop = 3;
-
-// guarda quem atacou o monstro
+// Inimigo elite: Aberração do vazio.
+hp_max = 190;
+hp = hp_max;
+ouro_drop = 40;
+essencia_drop = 12;
+xp_drop = 32;
+resistencia_fogo = false;
+resistencia_gelo = true;
 ultimo_atacante = noone;
-
-
+ultimo_elemento = "nenhum";
+flash_hit = 0;
+morrendo = false;

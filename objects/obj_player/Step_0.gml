@@ -1,40 +1,56 @@
-//contador de ataque diminui
-contador_ataque--;
+// Atualiza recargas.
+contador_ataque = max(0, contador_ataque - 1);
+cooldown_fogo = max(0, cooldown_fogo - 1);
+cooldown_gelo = max(0, cooldown_gelo - 1);
 
-//se o contador de ataque for menor ou igual a 0
+// Ataque automático: escolhe apenas o inimigo vivo mais próximo.
 if (contador_ataque <= 0)
 {
-    //calcula o dano da arma equipada (uma vez só, antes de bater)
-    var _dano = dano_arma(arma_equipada);
+    var _target = scr_nearest_enemy(x, y);
 
-    //se existe algum monstro
-    if (instance_exists(obj_monstro1))
+    if (instance_exists(_target))
     {
-        //executa o código dentro de cada monstro
-        with (obj_monstro1)
-        {
-            //tira vida do monstro
-            hp -= _dano;
-
-            //guarda quem causou o dano (o jogador)
-            ultimo_atacante = other;
-        }
+        var _damage = dano_arma(arma_equipada);
+        scr_apply_damage(_target, id, _damage, "fisico");
     }
 
-    //o contador volta para o tempo de ataque
     contador_ataque = tempo_ataque;
 }
 
-//enquanto o xp for suficiente para o próximo nível
-//(usa while, e não if, para subir vários níveis de uma vez se vier muito xp)
-while (xp >= xp_proximo_nivel)
+// Q: explosão de fogo em todos os inimigos.
+if (keyboard_check_pressed(ord("Q")) && cooldown_fogo <= 0 && essencia >= custo_fogo)
 {
-    //gasta o xp necessário (o que sobrar continua acumulado)
-    xp -= xp_proximo_nivel;
+    essencia -= custo_fogo;
+    cooldown_fogo = tempo_recarga_fogo;
+    var _fire_damage = round((18 + arcano * 5 + nivel * 2) * 1.0);
 
-    //sobe um nível
-    nivel++;
+    with (obj_monstro1) scr_apply_damage(id, other, _fire_damage, "fogo");
+    with (obj_monstro1_2) scr_apply_damage(id, other, _fire_damage, "fogo");
+    with (obj_monstro1_3) scr_apply_damage(id, other, _fire_damage, "fogo");
+}
 
-    //o próximo nível exige 20% mais xp, arredondado para cima
-    xp_proximo_nivel = ceil(xp_proximo_nivel * 1.2);
+// W: descarga de gelo mais forte, com recarga maior.
+if (keyboard_check_pressed(ord("W")) && cooldown_gelo <= 0 && essencia >= custo_gelo)
+{
+    essencia -= custo_gelo;
+    cooldown_gelo = tempo_recarga_gelo;
+    var _ice_damage = round(28 + arcano * 7 + nivel * 3);
+
+    with (obj_monstro1) scr_apply_damage(id, other, _ice_damage, "gelo");
+    with (obj_monstro1_2) scr_apply_damage(id, other, _ice_damage, "gelo");
+    with (obj_monstro1_3) scr_apply_damage(id, other, _ice_damage, "gelo");
+}
+
+// S: salva manualmente a progressão.
+if (keyboard_check_pressed(ord("S")))
+{
+    if (scr_save_game(id)) show_debug_message("Moon: jogo salvo.");
+}
+
+// Recuperação simples para evitar bloqueio permanente após perder toda a vida.
+if (hp <= 0)
+{
+    hp = max_hp;
+    ouro = floor(ouro * 0.9);
+    show_debug_message("Você foi derrotado. Perdeu 10% do ouro.");
 }

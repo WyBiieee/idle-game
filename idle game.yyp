@@ -4,23 +4,18 @@
   "AudioGroups":[
     {"$GMAudioGroup":"v1","%Name":"audiogroup_default","exportDir":"","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
   ],
-  "configs":{
-    "children":[],
-    "name":"Default",
-  },
+  "configs":{"children":[],"name":"Default",},
   "defaultScriptType":1,
   "Folders":[
     {"$GMFolder":"","%Name":"Objects","folderPath":"folders/Objects.yy","name":"Objects","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"scripts","folderPath":"folders/scripts.yy","name":"scripts","resourceType":"GMFolder","resourceVersion":"2.0",},
-    {"$GMFolder":"","%Name":"Sprits","folderPath":"folders/Sprits.yy","name":"Sprits","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Sprits","folderPath":"folders/Sprits.yy","name":"Sprits","resourceType":"GMFolder","resourceVersion":"2.0",}
   ],
   "ForcedPrefabProjectReferences":[],
   "IncludedFiles":[],
   "isEcma":false,
   "LibraryEmitters":[],
-  "MetaData":{
-    "IDEVersion":"2026.0.0.16",
-  },
+  "MetaData":{"IDEVersion":"2026.0.0.16",},
   "name":"idle game",
   "resources":[
     {"id":{"name":"fnt_principal","path":"fonts/fnt_principal/fnt_principal.yy",},},
@@ -41,6 +36,9 @@
     {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
     {"id":{"name":"RoomUI","path":"roomui/RoomUI/RoomUI.yy",},},
     {"id":{"name":"scr_ui","path":"scripts/scr_ui/scr_ui.yy",},},
+    {"id":{"name":"scr_combat","path":"scripts/scr_combat/scr_combat.yy",},},
+    {"id":{"name":"scr_progression","path":"scripts/scr_progression/scr_progression.yy",},},
+    {"id":{"name":"scr_save","path":"scripts/scr_save/scr_save.yy",},},
     {"id":{"name":"spr_arma","path":"sprites/spr_arma/spr_arma.yy",},},
     {"id":{"name":"spr_background_2","path":"sprites/spr_background_2/spr_background_2.yy",},},
     {"id":{"name":"spr_botao_dano","path":"sprites/spr_botao_dano/spr_botao_dano.yy",},},
@@ -49,15 +47,13 @@
     {"id":{"name":"spr_monstro","path":"sprites/spr_monstro/spr_monstro.yy",},},
     {"id":{"name":"spr_player_2_idle","path":"sprites/spr_player_2_idle/spr_player_2_idle.yy",},},
     {"id":{"name":"spr_player","path":"sprites/spr_player/spr_player.yy",},},
-    {"id":{"name":"spr_ruiva_idle","path":"sprites/spr_ruiva_idle/spr_ruiva_idle.yy",},},
+    {"id":{"name":"spr_ruiva_idle","path":"sprites/spr_ruiva_idle/spr_ruiva_idle.yy",},}
   ],
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
-  "RoomOrderNodes":[
-    {"roomId":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
-  ],
+  "RoomOrderNodes":[{"roomId":{"name":"Room1","path":"rooms/Room1/Room1.yy",},}],
   "templateType":"game",
   "TextureGroups":[
-    {"$GMTextureGroup":"","%Name":"Default","autocrop":true,"border":2,"compressFormat":"bz2","customOptions":"","directory":"","groupParent":null,"isScaled":true,"loadType":"default","mipsToGenerate":0,"name":"Default","resourceType":"GMTextureGroup","resourceVersion":"2.0","targets":-1,},
-  ],
+    {"$GMTextureGroup":"","%Name":"Default","autocrop":true,"border":2,"compressFormat":"bz2","customOptions":"","directory":"","groupParent":null,"isScaled":true,"loadType":"default","mipsToGenerate":0,"name":"Default","resourceType":"GMTextureGroup","resourceVersion":"2.0","targets":-1,}
+  ]
 }

@@ -1,17 +1,12 @@
-
-
-//hp do monstro
-
-hp = 50; 
-
-// ouro que o jogador recebe ao derrotar este monstro
+// Inimigo básico: Errante lunar.
+hp_max = 55;
+hp = hp_max;
 ouro_drop = 10;
-
-//quantidade de essência que o monstro deixa
 essencia_drop = 3;
-
-// guarda quem atacou o monstro
+xp_drop = 8;
+resistencia_fogo = false;
+resistencia_gelo = false;
 ultimo_atacante = noone;
-
-//quantidade de xp que o monstro dá ao morrer
-xp_drop = 5;
+ultimo_elemento = "nenhum";
+flash_hit = 0;
+morrendo = false;
