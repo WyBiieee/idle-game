@@ -1,3 +1,9 @@
+// Animação idle do personagem e efeitos de combate.
+image_speed = 0.12;
+anim_ataque = 0;
+anim_fogo = 0;
+anim_gelo = 0;
+
 // Recursos e progressão do personagem.
 ouro = 0;
 essencia = 0;
