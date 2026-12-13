@@ -1,4 +1,5 @@
 // Atualiza animações e recargas.
+anim_bob += 0.12;
 anim_ataque = max(0, anim_ataque - 1);
 anim_fogo = max(0, anim_fogo - 1);
 anim_gelo = max(0, anim_gelo - 1);
@@ -14,7 +15,7 @@ if (contador_ataque <= 0)
     if (instance_exists(_target))
     {
         var _damage = dano_arma(arma_equipada);
-        anim_ataque = 10;
+        anim_ataque = 12;
         scr_apply_damage(_target, id, _damage, "fisico");
     }
 
@@ -26,7 +27,7 @@ if (keyboard_check_pressed(ord("Q")) && cooldown_fogo <= 0 && essencia >= custo_
 {
     essencia -= custo_fogo;
     cooldown_fogo = tempo_recarga_fogo;
-    anim_fogo = 24;
+    anim_fogo = 30;
     var _fire_damage = round((18 + arcano * 5 + nivel * 2) * 1.0);
 
     with (obj_monstro1) scr_apply_damage(id, other, _fire_damage, "fogo");
@@ -39,7 +40,7 @@ if (keyboard_check_pressed(ord("W")) && cooldown_gelo <= 0 && essencia >= custo_
 {
     essencia -= custo_gelo;
     cooldown_gelo = tempo_recarga_gelo;
-    anim_gelo = 30;
+    anim_gelo = 36;
     var _ice_damage = round(28 + arcano * 7 + nivel * 3);
 
     with (obj_monstro1) scr_apply_damage(id, other, _ice_damage, "gelo");

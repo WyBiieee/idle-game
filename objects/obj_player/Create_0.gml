@@ -1,5 +1,9 @@
 // Animação idle do personagem e efeitos de combate.
-image_speed = 0.12;
+image_speed = 0.14;
+anim_ataque = 0;
+anim_fogo = 0;
+anim_gelo = 0;
+anim_bob = 0;
 anim_ataque = 0;
 anim_fogo = 0;
 anim_gelo = 0;
