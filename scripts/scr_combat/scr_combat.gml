@@ -316,7 +316,7 @@ function scr_enemy_draw(_enemy)
         var _bw = 58;
         var _bh = 6;
         var _bx = _enemy.x - _bw * 0.5;
-        var _by = _enemy.y - 66;
+        var _by = _enemy.y - 136;
         var _ratio = clamp(_enemy.hp / _enemy.hp_max, 0, 1);
 
         draw_set_alpha(0.9);
