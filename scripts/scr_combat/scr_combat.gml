@@ -3,7 +3,7 @@
 function scr_nearest_enemy(_x, _y)
 {
     var _best = noone;
-    var _best_dist = 1e30;
+    var _best_dist = 1000000000;
 
     var _enemy = instance_nearest(_x, _y, obj_monstro1);
     if (_enemy != noone && _enemy.hp > 0)
@@ -27,7 +27,11 @@ function scr_nearest_enemy(_x, _y)
     if (_enemy != noone && _enemy.hp > 0)
     {
         var _dist_elite = point_distance(_x, _y, _enemy.x, _enemy.y);
-        if (_dist_elite < _best_dist) _best = _enemy;
+        if (_dist_elite < _best_dist)
+        {
+            _best = _enemy;
+            _best_dist = _dist_elite;
+        }
     }
 
     return _best;
