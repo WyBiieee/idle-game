@@ -13,7 +13,6 @@
   ],
   "ForcedPrefabProjectReferences":[],
   "IncludedFiles":[
-    {"$GMIncludedFile":"","%Name":"moon_monster_idle.png","CopyToMask":-1,"filePath":"datafiles","name":"moon_monster_idle.png","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"moon_monster_walk.png","CopyToMask":-1,"filePath":"datafiles","name":"moon_monster_walk.png","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"moon_monster_attack.png","CopyToMask":-1,"filePath":"datafiles","name":"moon_monster_attack.png","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"moon_monster_death.png","CopyToMask":-1,"filePath":"datafiles","name":"moon_monster_death.png","resourceType":"GMIncludedFile","resourceVersion":"2.0",}

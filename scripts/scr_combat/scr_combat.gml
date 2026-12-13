@@ -4,8 +4,8 @@ function scr_load_enemy_animations()
 {
     if (variable_global_exists("moon_enemy_animations_ready")) return;
 
-    global.moon_enemy_spr_idle = sprite_add("moon_monster_idle.png", 4, false, false, 32, 61);
     global.moon_enemy_spr_walk = sprite_add("moon_monster_walk.png", 4, false, false, 32, 61);
+    global.moon_enemy_spr_idle = global.moon_enemy_spr_walk;
     global.moon_enemy_spr_attack = sprite_add("moon_monster_attack.png", 4, false, false, 32, 61);
     global.moon_enemy_spr_death = sprite_add("moon_monster_death.png", 4, false, false, 32, 61);
 
@@ -28,7 +28,7 @@ function scr_enemy_setup(_enemy)
     _enemy.ouro_drop = 10;
     _enemy.essencia_drop = 3;
     _enemy.xp_drop = 8;
-    _enemy.move_speed = 0.78;
+    _enemy.move_speed = 1.2;
     _enemy.stop_distance = 112;
     _enemy.attack_damage = 4;
     _enemy.resistencia_fogo = false;
@@ -40,7 +40,7 @@ function scr_enemy_setup(_enemy)
         _enemy.ouro_drop = 16;
         _enemy.essencia_drop = 5;
         _enemy.xp_drop = 13;
-        _enemy.move_speed = 0.9;
+        _enemy.move_speed = 1.35;
         _enemy.attack_damage = 6;
         _enemy.resistencia_fogo = true;
     }
@@ -50,7 +50,7 @@ function scr_enemy_setup(_enemy)
         _enemy.ouro_drop = 24;
         _enemy.essencia_drop = 8;
         _enemy.xp_drop = 20;
-        _enemy.move_speed = 1.02;
+        _enemy.move_speed = 1.5;
         _enemy.attack_damage = 8;
         _enemy.resistencia_gelo = true;
     }
@@ -71,7 +71,7 @@ function scr_enemy_setup(_enemy)
 
     _enemy.sprite_index = global.moon_enemy_spr_idle;
     _enemy.image_index = irandom(3);
-    _enemy.image_speed = 0.12;
+    _enemy.image_speed = 0;
     _enemy.image_xscale = 2;
     _enemy.image_yscale = 2;
 
@@ -175,14 +175,18 @@ function scr_enemy_death(_enemy)
     if (_enemy.death_hold >= 32)
     {
         var _player_now = instance_find(obj_player, 0);
-        var _spawn_x = room_width + random_range(55, 105);
+        var _spawn_x = room_width * 0.75;
         var _spawn_y = room_height - 32;
 
         if (instance_exists(_player_now))
         {
-            _spawn_x = (_player_now.x < room_width * 0.5)
-                ? room_width + random_range(55, 105)
-                : -random_range(55, 105);
+            // Surge na metade oposta da sala, mas já visível para o jogador acompanhar a aproximação.
+            var _spawn_direction = (_player_now.x < room_width * 0.5) ? 1 : -1;
+            _spawn_x = clamp(
+                _player_now.x + _spawn_direction * random_range(480, 600),
+                64,
+                room_width - 64
+            );
             _spawn_y = clamp(_player_now.y, 100, room_height - 24);
         }
 
@@ -229,7 +233,7 @@ function scr_enemy_tick(_enemy)
             _enemy.anim_state = "idle";
             _enemy.sprite_index = global.moon_enemy_spr_idle;
             _enemy.image_index = 0;
-            _enemy.image_speed = 0.12;
+            _enemy.image_speed = 0;
         }
         return;
     }
@@ -258,7 +262,7 @@ function scr_enemy_tick(_enemy)
             _enemy.anim_state = "idle";
             _enemy.sprite_index = global.moon_enemy_spr_idle;
             _enemy.image_index = 0;
-            _enemy.image_speed = 0.12;
+            _enemy.image_speed = 0;
         }
 
         _enemy.enemy_attack_cooldown--;
