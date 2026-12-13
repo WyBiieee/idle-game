@@ -5,9 +5,14 @@ function scr_load_enemy_animations()
     if (variable_global_exists("moon_enemy_animations_ready")) return;
 
     global.moon_enemy_spr_walk = sprite_add("moon_monster_walk.png", 4, false, false, 32, 61);
+    if (global.moon_enemy_spr_walk < 0) global.moon_enemy_spr_walk = sprite_add("datafiles/moon_monster_walk.png", 4, false, false, 32, 61);
     global.moon_enemy_spr_idle = global.moon_enemy_spr_walk;
+
     global.moon_enemy_spr_attack = sprite_add("moon_monster_attack.png", 4, false, false, 32, 61);
+    if (global.moon_enemy_spr_attack < 0) global.moon_enemy_spr_attack = sprite_add("datafiles/moon_monster_attack.png", 4, false, false, 32, 61);
+
     global.moon_enemy_spr_death = sprite_add("moon_monster_death.png", 4, false, false, 32, 61);
+    if (global.moon_enemy_spr_death < 0) global.moon_enemy_spr_death = sprite_add("datafiles/moon_monster_death.png", 4, false, false, 32, 61);
 
     // Mantém um fallback caso algum arquivo de arte não seja encontrado.
     if (global.moon_enemy_spr_idle < 0) global.moon_enemy_spr_idle = spr_monstro;
@@ -70,8 +75,8 @@ function scr_enemy_setup(_enemy)
     _enemy.enemy_attack_timer = 0;
 
     _enemy.sprite_index = global.moon_enemy_spr_idle;
-    _enemy.image_index = irandom(3);
-    _enemy.image_speed = 0;
+    _enemy.image_index = 0;
+    _enemy.image_speed = 0.045;
     _enemy.image_xscale = 2;
     _enemy.image_yscale = 2;
 
@@ -233,7 +238,7 @@ function scr_enemy_tick(_enemy)
             _enemy.anim_state = "idle";
             _enemy.sprite_index = global.moon_enemy_spr_idle;
             _enemy.image_index = 0;
-            _enemy.image_speed = 0;
+            _enemy.image_speed = 0.045;
         }
         return;
     }
@@ -262,7 +267,7 @@ function scr_enemy_tick(_enemy)
             _enemy.anim_state = "idle";
             _enemy.sprite_index = global.moon_enemy_spr_idle;
             _enemy.image_index = 0;
-            _enemy.image_speed = 0;
+            _enemy.image_speed = 0.045;
         }
 
         _enemy.enemy_attack_cooldown--;
