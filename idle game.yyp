@@ -12,7 +12,12 @@
     {"$GMFolder":"","%Name":"Sprits","folderPath":"folders/Sprits.yy","name":"Sprits","resourceType":"GMFolder","resourceVersion":"2.0",}
   ],
   "ForcedPrefabProjectReferences":[],
-  "IncludedFiles":[],
+  "IncludedFiles":[
+    {"$GMIncludedFile":"","%Name":"moon_monster_idle.png","CopyToMask":-1,"filePath":"datafiles","name":"moon_monster_idle.png","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"moon_monster_walk.png","CopyToMask":-1,"filePath":"datafiles","name":"moon_monster_walk.png","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"moon_monster_attack.png","CopyToMask":-1,"filePath":"datafiles","name":"moon_monster_attack.png","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"moon_monster_death.png","CopyToMask":-1,"filePath":"datafiles","name":"moon_monster_death.png","resourceType":"GMIncludedFile","resourceVersion":"2.0",}
+  ],
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{"IDEVersion":"2026.0.0.16",},

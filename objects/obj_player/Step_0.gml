@@ -17,10 +17,10 @@ if (contador_ataque <= 0)
 {
     var _target = scr_nearest_enemy(x, y);
 
-    if (instance_exists(_target))
+    if (instance_exists(_target) && point_distance(x, y, _target.x, _target.y) <= 230)
     {
         var _damage = dano_arma(arma_equipada);
-        anim_estado="attack"; anim_timer=12; anim_attack=12;
+        anim_facing=sign(_target.x-x); if(anim_facing==0) anim_facing=1; image_xscale=1.5*anim_facing; anim_estado="attack"; anim_timer=12; anim_attack=12;
         scr_apply_damage(_target, id, _damage, "fisico");
     }
 
