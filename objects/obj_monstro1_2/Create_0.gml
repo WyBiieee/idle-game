@@ -1,14 +1,18 @@
-// Inimigo resistente: Guardião corrompido.
-hp_max = 110;
+// Inimigo básico: Errante lunar.
+hp_max = 55;
 hp = hp_max;
-ouro_drop = 22;
-essencia_drop = 6;
-xp_drop = 18;
-resistencia_fogo = true;
+ouro_drop = 10;
+essencia_drop = 3;
+xp_drop = 8;
+resistencia_fogo = false;
 resistencia_gelo = false;
 ultimo_atacante = noone;
 ultimo_elemento = "nenhum";
 flash_hit = 0;
+anim_hit = 0;
+anim_shake = 0;
+anim_clock = random(6.28);
+death_timer = 0;
 morrendo = false;
 
 // Animação idle em velocidade mais legível.

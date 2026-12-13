@@ -9,6 +9,10 @@ resistencia_gelo = false;
 ultimo_atacante = noone;
 ultimo_elemento = "nenhum";
 flash_hit = 0;
+anim_hit = 0;
+anim_shake = 0;
+anim_clock = random(6.28);
+death_timer = 0;
 morrendo = false;
 
 // Animação idle em velocidade mais legível.
