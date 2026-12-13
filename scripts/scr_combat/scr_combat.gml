@@ -6,20 +6,28 @@ function scr_nearest_enemy(_x, _y)
     var _best_dist = 1e30;
 
     var _enemy = instance_nearest(_x, _y, obj_monstro1);
-    if (_enemy != noone && _enemy.hp > 0) { _best = _enemy; _best_dist = point_distance(_x, _y, _enemy.x, _enemy.y); }
+    if (_enemy != noone && _enemy.hp > 0)
+    {
+        _best = _enemy;
+        _best_dist = point_distance(_x, _y, _enemy.x, _enemy.y);
+    }
 
     _enemy = instance_nearest(_x, _y, obj_monstro1_2);
     if (_enemy != noone && _enemy.hp > 0)
     {
-        var _dist = point_distance(_x, _y, _enemy.x, _enemy.y);
-        if (_dist < _best_dist) { _best = _enemy; _best_dist = _dist; }
+        var _dist_guardian = point_distance(_x, _y, _enemy.x, _enemy.y);
+        if (_dist_guardian < _best_dist)
+        {
+            _best = _enemy;
+            _best_dist = _dist_guardian;
+        }
     }
 
     _enemy = instance_nearest(_x, _y, obj_monstro1_3);
     if (_enemy != noone && _enemy.hp > 0)
     {
-        var _dist = point_distance(_x, _y, _enemy.x, _enemy.y);
-        if (_dist < _best_dist) _best = _enemy;
+        var _dist_elite = point_distance(_x, _y, _enemy.x, _enemy.y);
+        if (_dist_elite < _best_dist) _best = _enemy;
     }
 
     return _best;
@@ -32,8 +40,6 @@ function scr_apply_damage(_enemy, _attacker, _amount, _element)
     if (!instance_exists(_enemy) || _amount <= 0) return;
 
     var _final = _amount;
-
-    // Resistências elementais simples deixam cada tipo de monstro diferente.
     if (_element == "fogo" && _enemy.resistencia_fogo) _final = round(_final * 0.5);
     if (_element == "gelo" && _enemy.resistencia_gelo) _final = round(_final * 0.5);
 
@@ -50,8 +56,8 @@ function scr_enemy_death(_enemy)
     if (!instance_exists(_enemy) || _enemy.hp > 0 || _enemy.morrendo) return;
 
     _enemy.morrendo = true;
-
     var _player = _enemy.ultimo_atacante;
+
     if (instance_exists(_player))
     {
         _player.ouro += _enemy.ouro_drop;
@@ -62,9 +68,9 @@ function scr_enemy_death(_enemy)
 
     var _spawn_x = _enemy.x;
     var _spawn_y = _enemy.y;
-    var _kind = _enemy.object_index;
+    var _enemy_type = _enemy.object_index;
 
-    instance_create_layer(_spawn_x, _spawn_y, "Instances", _kind);
+    instance_create_layer(_spawn_x, _spawn_y, "Instances", _enemy_type);
     instance_destroy(_enemy);
 }
 
@@ -73,7 +79,6 @@ function scr_enemy_death(_enemy)
 function scr_enemy_tick(_enemy)
 {
     if (!instance_exists(_enemy)) return;
-
     if (_enemy.flash_hit > 0) _enemy.flash_hit--;
     if (_enemy.hp <= 0) scr_enemy_death(_enemy);
 }
