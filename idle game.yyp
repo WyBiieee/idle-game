@@ -16,7 +16,7 @@
     {"$GMIncludedFile":"","%Name":"moon_monster_walk.png","CopyToMask":-1,"filePath":"datafiles","name":"moon_monster_walk.png","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"moon_monster_attack.png","CopyToMask":-1,"filePath":"datafiles","name":"moon_monster_attack.png","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"moon_monster_death.png","CopyToMask":-1,"filePath":"datafiles","name":"moon_monster_death.png","resourceType":"GMIncludedFile","resourceVersion":"2.0",}
-    {"$GMIncludedFile":"","%Name":"moon_sector.mp3","CopyToMask":-1,"filePath":"datafiles","name":"moon_sector.mp3","resourceType":"GMIncludedFile","resourceVersion":"2.0",}
+    {"$GMIncludedFile":"","%Name":"moon_sector.ogg","CopyToMask":-1,"filePath":"datafiles","name":"moon_sector.ogg","resourceType":"GMIncludedFile","resourceVersion":"2.0",}
   ],
   "isEcma":false,
   "LibraryEmitters":[],

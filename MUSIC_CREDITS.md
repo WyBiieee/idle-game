@@ -1,7 +1,7 @@
 Moon — Audio credits
 
-Track: Sector
-Artist: SRG774
-Source: https://opengameart.org/content/dark-sci-fi-audio-pack
-License: CC0 1.0 Universal (Public Domain Dedication)
+Track: Space Echo
+Artist: Centurion_of_war
+Source: https://opengameart.org/content/space-echo
+License: CC0 1.0 Universal
 Use: Looping ambient soundtrack in Moon.

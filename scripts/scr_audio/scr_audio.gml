@@ -4,18 +4,18 @@ function scr_music_start()
 {
     if (!variable_global_exists("moon_music_stream") || global.moon_music_stream < 0)
     {
-        global.moon_music_stream = audio_create_stream("datafiles/moon_sector.mp3");
+        global.moon_music_stream = audio_create_stream("datafiles/moon_sector.ogg");
 
         // Included files can resolve from the project root in some runtime targets.
         if (global.moon_music_stream < 0)
-            global.moon_music_stream = audio_create_stream("moon_sector.mp3");
+            global.moon_music_stream = audio_create_stream("moon_sector.ogg");
 
         global.moon_music_instance = -1;
     }
 
     if (global.moon_music_stream < 0)
     {
-        show_debug_message("Moon: não foi possível carregar moon_sector.mp3.");
+        show_debug_message("Moon: não foi possível carregar moon_sector.ogg.");
         return false;
     }
 
