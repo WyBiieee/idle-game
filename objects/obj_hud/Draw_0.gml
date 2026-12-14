@@ -31,7 +31,7 @@ if (global.moon_wave_banner > 0 && global.moon_last_reward != "")
 
 
 draw_set_color(make_color_rgb(190, 205, 230));
-draw_text(_cx, 116, "A/D mover  |  ESPAÇO esquivar  |  Q fogo  |  W gelo  |  E região");
+draw_text(_cx, 116, "A/D mover  |  ESPAÇO esquivar  |  Q fogo  |  W gelo  |  E região  |  V música");
 
 // Vida do operador, abaixo dos recursos da HUD.
 var _player = instance_find(obj_player, 0);

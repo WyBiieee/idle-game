@@ -100,3 +100,5 @@ scr_load_game(id);
 scr_player_migrate_weapon_stats(id);
 arma_equipada = armas[indice_arma];
 contador_ataque = 0;
+
+scr_music_start();

@@ -1,3 +1,5 @@
+if (keyboard_check_pressed(ord("V"))) scr_music_toggle();
+
 if (mouse_check_button_pressed(mb_left))
 {
     var _mx = mouse_x; var _my = mouse_y;

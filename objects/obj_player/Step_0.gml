@@ -1,3 +1,5 @@
+if (keyboard_check_pressed(ord("V"))) scr_music_toggle();
+
 // Recargas e temporizadores defensivos.
 contador_ataque = max(0, contador_ataque - 1);
 cooldown_fogo = max(0, cooldown_fogo - 1);

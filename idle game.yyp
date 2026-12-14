@@ -16,6 +16,7 @@
     {"$GMIncludedFile":"","%Name":"moon_monster_walk.png","CopyToMask":-1,"filePath":"datafiles","name":"moon_monster_walk.png","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"moon_monster_attack.png","CopyToMask":-1,"filePath":"datafiles","name":"moon_monster_attack.png","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"moon_monster_death.png","CopyToMask":-1,"filePath":"datafiles","name":"moon_monster_death.png","resourceType":"GMIncludedFile","resourceVersion":"2.0",}
+    {"$GMIncludedFile":"","%Name":"moon_sector.mp3","CopyToMask":-1,"filePath":"datafiles","name":"moon_sector.mp3","resourceType":"GMIncludedFile","resourceVersion":"2.0",}
   ],
   "isEcma":false,
   "LibraryEmitters":[],
@@ -47,6 +48,7 @@
     {"id":{"name":"scr_combat","path":"scripts/scr_combat/scr_combat.yy",},},
     {"id":{"name":"scr_progression","path":"scripts/scr_progression/scr_progression.yy",},},
     {"id":{"name":"scr_save","path":"scripts/scr_save/scr_save.yy",},},
+    {"id":{"name":"scr_audio","path":"scripts/scr_audio/scr_audio.yy",},},
     {"id":{"name":"spr_arma","path":"sprites/spr_arma/spr_arma.yy",},},
     {"id":{"name":"spr_background_2","path":"sprites/spr_background_2/spr_background_2.yy",},},
     {"id":{"name":"spr_botao_dano","path":"sprites/spr_botao_dano/spr_botao_dano.yy",},},
